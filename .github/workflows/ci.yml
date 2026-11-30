@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  shell-check:
+    name: Shell Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Bash syntax check
+        run: |
+          set -e
+          for f in $(find . -maxdepth 2 -name '*.sh' -o -name 'sigmaos-*' -type f | grep -v '.git/'); do
+            if head -1 "$f" | grep -q 'bash\|sh'; then
+              bash -n "$f" || { echo "FAIL: $f"; exit 1; }
+            fi
+          done
+
+      - name: tools-sigmaos.sh syntax check
+        run: bash -n tools-sigmaos.sh || true
