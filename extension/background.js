@@ -1,11 +1,11 @@
 // Owns the single native messaging port and fans the palette out to every tab.
 //
-// The host pushes unprompted whenever omarchy-theme-set swaps the theme, so this
+// The host pushes unprompted whenever sigmaos-theme-set swaps the theme, so this
 // worker mostly sits on an open port. Chrome keeps a service worker alive while a
 // native port is connected, which is what lets a push arrive at all -- an idle
 // MV3 worker would otherwise be torn down after 30s and miss it.
 
-const HOST_NAME = 'com.omarchy.theme';
+const HOST_NAME = 'com.sigmaos.theme';
 const RETRY_MIN_MS = 1000;
 const RETRY_MAX_MS = 60000;
 const REQUEST_TIMEOUT_MS = 15000;
@@ -30,9 +30,9 @@ const WALLPAPER_HOSTS = new Set(['wallpapers.hel1.your-objectstorage.com']);
 // host is the wrong place for it -- it only ever learns the extension id, never
 // which page asked.
 const THEME_WRITE_ORIGINS = [
-  // Production: the Omarchy site. https only, exact host -- no subdomains, so
-  // neither themes.omarchy.org nor an attacker's omarchy.org.evil.com matches.
-  /^https:\/\/omarchy\.org$/,
+  // Production: the SigmaOS site. https only, exact host -- no subdomains, so
+  // neither themes.sigmaos.org nor an attacker's sigmaos.org.evil.com matches.
+  /^https:\/\/sigmaos\.org$/,
   // Local development is read-only unless explicitly opted in to an exact origin.
   // /^http:\/\/localhost:8080$/,
 ];
@@ -120,7 +120,7 @@ function connect() {
 // A content script asking for the palette is also the signal that the worker was
 // respawned, so use it to re-open the port that died with the previous instance.
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (!message || message.type !== 'omarchy-get-palette') return false;
+  if (!message || message.type !== 'sigmaos-get-palette') return false;
 
   connect();
   chrome.storage.local.get('palette').then(
@@ -219,13 +219,13 @@ function maySetThemes(sender) {
 // Lets a page find out whether it is allowed to write before it renders a theme
 // picker, instead of discovering it from a failed click.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'omarchy-can-set-theme') return false;
+  if (!message || message.type !== 'sigmaos-can-set-theme') return false;
   sendResponse(maySetThemes(sender));
   return false;
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'omarchy-set-theme') return false;
+  if (!message || message.type !== 'sigmaos-set-theme') return false;
 
   const { origin, allowed } = maySetThemes(sender);
   if (!allowed) {
@@ -268,7 +268,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'omarchy-install-theme') return false;
+  if (!message || message.type !== 'sigmaos-install-theme') return false;
 
   const { origin, allowed } = maySetThemes(sender);
   if (!allowed) {

@@ -1,18 +1,18 @@
 #!/bin/bash
 
-# Register Omarchy Theme Sync and its native messaging host.
+# Register SigmaOS Theme Sync and its native messaging host.
 #
 # Everything here is per-user and needs no root: the host manifest lives in each
 # browser's profile config, and the extension is loaded unpacked through
-# chromium-flags.conf, which is how Omarchy already ships copy-url, yt-dlp and
+# chromium-flags.conf, which is how SigmaOS already ships copy-url, yt-dlp and
 # whatsapp-slim.
 
 set -euo pipefail
 
 REPO_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-EXTENSION_DIR="${OMARCHY_THEME_EXTENSION_DIR:-$REPO_DIR/extension}"
-HOST_BIN="${OMARCHY_THEME_HOST_BIN:-$REPO_DIR/bin/omarchy-browser-theme-host}"
-HOST_NAME="com.omarchy.theme"
+EXTENSION_DIR="${SIGMAOS_THEME_EXTENSION_DIR:-$REPO_DIR/extension}"
+HOST_BIN="${SIGMAOS_THEME_HOST_BIN:-$REPO_DIR/bin/sigmaos-browser-theme-host}"
+HOST_NAME="com.sigmaos.theme"
 
 # The Arch chromium launcher resolves its flags file through the XDG config dir,
 # not $HOME/.config, so a user who moves XDG_CONFIG_HOME would otherwise get the
@@ -25,7 +25,7 @@ FLAGS_FILE="$CONFIG_HOME/chromium-flags.conf"
 # connections from any other origin, so this has to match exactly.
 EXTENSION_ID="ppnnomfimbfcofidkfmghapellfbgklc"
 
-# Same profile roots omarchy's own browser migrations walk.
+# Same profile roots sigmaos's own browser migrations walk.
 PROFILE_ROOTS=(
   "$CONFIG_HOME/chromium"
   "$CONFIG_HOME/google-chrome"
@@ -68,7 +68,7 @@ install_hosts() {
       --arg path "$HOST_BIN" \
       --arg origin "chrome-extension://$EXTENSION_ID/" \
       '{name: $name,
-        description: "Omarchy Theme Sync native host",
+        description: "SigmaOS Theme Sync native host",
         path: $path,
         type: "stdio",
         allowed_origins: [$origin]}' >"$manifest"
@@ -142,6 +142,6 @@ echo
 if (( uninstall )); then
   echo "Done. Restart your browser."
 else
-  echo "Done. Restart your browser, then check chrome://extensions for \"Omarchy Theme Sync\"."
+  echo "Done. Restart your browser, then check chrome://extensions for \"SigmaOS Theme Sync\"."
   echo "Extension id: $EXTENSION_ID"
 fi

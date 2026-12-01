@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# omarchy:summary=Native messaging host: stream the current theme palette to the browser extension
-# omarchy:hidden=true
+# sigmaos:summary=Native messaging host: stream the current theme palette to the browser extension
+# sigmaos:hidden=true
 
 # No `set -e`: this is a long-lived port. A failed read or a theme directory that
 # briefly does not exist mid-swap must not take the host down, or the extension
@@ -16,31 +16,31 @@ export LC_ALL=C
 
 SCRIPT_PATH="${BASH_SOURCE[0]}"
 
-# The browser launches us with none of Omarchy's environment. Deriving
-# OMARCHY_PATH from our own location only works for a host that lives inside the
-# Omarchy tree; this one ships from its own repo, where ../themes does not exist.
-# omarchy-theme-set resolves themes through $OMARCHY_PATH/themes, so an
+# The browser launches us with none of SigmaOS's environment. Deriving
+# SIGMAOS_PATH from our own location only works for a host that lives inside the
+# SigmaOS tree; this one ships from its own repo, where ../themes does not exist.
+# sigmaos-theme-set resolves themes through $SIGMAOS_PATH/themes, so an
 # unverified guess here would make every apply fail with "theme does not exist".
-resolve_omarchy_path() {
+resolve_sigmaos_path() {
   local derived
 
-  if [[ -n ${OMARCHY_PATH:-} && -d $OMARCHY_PATH/themes ]]; then
-    export OMARCHY_PATH
+  if [[ -n ${SIGMAOS_PATH:-} && -d $SIGMAOS_PATH/themes ]]; then
+    export SIGMAOS_PATH
     return
   fi
 
   derived=$(cd -- "$(dirname -- "$SCRIPT_PATH")/.." && pwd)
   if [[ -d $derived/themes && -d $derived/bin ]]; then
-    export OMARCHY_PATH="$derived"
+    export SIGMAOS_PATH="$derived"
   else
-    export OMARCHY_PATH=/usr/share/omarchy
+    export SIGMAOS_PATH=/usr/share/sigmaos
   fi
 }
 
-resolve_omarchy_path
-export PATH="$OMARCHY_PATH/bin:/usr/local/bin:/usr/bin:$PATH"
+resolve_sigmaos_path
+export PATH="$SIGMAOS_PATH/bin:/usr/local/bin:/usr/bin:$PATH"
 
-STATE_DIR="$HOME/.local/state/omarchy/current"
+STATE_DIR="$HOME/.local/state/sigmaos/current"
 COLORS_FILE="$STATE_DIR/theme/colors.toml"
 NAME_FILE="$STATE_DIR/theme.name"
 
@@ -56,7 +56,7 @@ MAX_COLORS=128
 # emit opens the file fresh so parent and child get distinct open file
 # descriptions -- reusing one inherited fd would be the same lock to both and
 # exclude nothing.
-LOCK_FILE="${XDG_RUNTIME_DIR:-/tmp}/omarchy-browser-theme-host.$$.lock"
+LOCK_FILE="${XDG_RUNTIME_DIR:-/tmp}/sigmaos-browser-theme-host.$$.lock"
 
 cleanup() { rm -f "$LOCK_FILE"; }
 trap cleanup EXIT
@@ -114,7 +114,7 @@ emit_palette() {
 # pipe, so the limit lives here where a compromised extension cannot skip it.
 MIN_APPLY_INTERVAL=2
 
-# omarchy-theme-set lowercases, hyphenates and strips tags before it looks a
+# sigmaos-theme-set lowercases, hyphenates and strips tags before it looks a
 # theme up. Normalising the same way here means the allowlist below compares
 # like for like -- "Tokyo Night" and "tokyo-night" are the same theme.
 normalize_theme() {
@@ -122,13 +122,13 @@ normalize_theme() {
 }
 
 # The allowlist is the set of themes actually installed, enumerated at request
-# time. A name that is not a member never reaches omarchy-theme-set, so a page
+# time. A name that is not a member never reaches sigmaos-theme-set, so a page
 # cannot reach for a path, a traversal, or an uninstalled theme.
 theme_installed() {
   local want=$1 line
   while IFS= read -r line; do
     [[ $(normalize_theme "$line") == "$want" ]] && return 0
-  done < <(omarchy-theme-list 2>/dev/null)
+  done < <(sigmaos-theme-list 2>/dev/null)
   return 1
 }
 
@@ -162,24 +162,24 @@ apply_theme() {
   fi
   last_apply=$now
 
-  # Detached: omarchy-theme-set takes seconds (templates, terminal reloads), and
+  # Detached: sigmaos-theme-set takes seconds (templates, terminal reloads), and
   # running it inline would block this port and stall palette pushes to every
   # other tab. The caller learns it succeeded from the palette that follows.
-  setsid -f omarchy-theme-set "$name" </dev/null >/dev/null 2>&1
+  setsid -f sigmaos-theme-set "$name" </dev/null >/dev/null 2>&1
   reply_result "$id" true "$name" ""
 }
 
-USER_THEMES_DIR="$HOME/.config/omarchy/themes"
+USER_THEMES_DIR="$HOME/.config/sigmaos/themes"
 MAX_IMAGE_BYTES=8388608
 MAX_IMAGE_BASE64_CHARS=$(((MAX_IMAGE_BYTES + 2) / 3 * 4))
 MIN_INSTALL_INTERVAL=2
 MAX_BROWSER_THEMES=64
 MAX_BROWSER_THEME_BYTES=268435456
-INSTALL_STATE_DIR="$HOME/.local/state/omarchy/browser-theme-host"
-THEME_MARKER=".omarchy-browser-theme"
+INSTALL_STATE_DIR="$HOME/.local/state/sigmaos/browser-theme-host"
+THEME_MARKER=".sigmaos-browser-theme"
 
-# Installing writes a theme directory that omarchy-theme-set will later copy
-# wholesale. Omarchy reads a plain directory under ~/.config/omarchy/themes as
+# Installing writes a theme directory that sigmaos-theme-set will later copy
+# wholesale. SigmaOS reads a plain directory under ~/.config/sigmaos/themes as
 # "the user wrote this themselves" and stages everything in it, .lua included --
 # only a theme carrying a .git directory is treated as coming from a stranger and
 # filtered. A directory built here is plain, so it would inherit that trust on a
@@ -190,7 +190,7 @@ THEME_MARKER=".omarchy-browser-theme"
 # pairs and one signature-checked image, plus a fixed quota marker.
 # There is nothing executable in the result by construction,
 # and the 17 generated configs (hyprland.lua and the other Lua included) come
-# from Omarchy's own templates, driven by that colors.toml.
+# from SigmaOS's own templates, driven by that colors.toml.
 install_theme() {
   local id=$1 payload=$2
   local raw slug target
@@ -262,7 +262,7 @@ install_theme() {
     fi
     stamp_tmp=""
 
-    if [[ -e $target || -L $target || -e $OMARCHY_PATH/themes/$slug || -L $OMARCHY_PATH/themes/$slug ]]; then
+    if [[ -e $target || -L $target || -e $SIGMAOS_PATH/themes/$slug || -L $SIGMAOS_PATH/themes/$slug ]]; then
       reply_result "$id" false "$slug" "theme already exists; use setTheme"
       exit 1
     fi
@@ -274,9 +274,9 @@ install_theme() {
     count=0 bytes=0
     # Abandoned staging directories (e.g. after SIGKILL) retain quota too, so
     # reconnects cannot turn interrupted installs into unaccounted storage.
-    for entry in "$USER_THEMES_DIR"/* "$USER_THEMES_DIR"/.omarchy-browser-stage.??????????; do
+    for entry in "$USER_THEMES_DIR"/* "$USER_THEMES_DIR"/.sigmaos-browser-stage.??????????; do
       [[ -d $entry && ! -L $entry ]] || continue
-      if [[ $entry != "$USER_THEMES_DIR"/.omarchy-browser-stage.?????????? ]]; then
+      if [[ $entry != "$USER_THEMES_DIR"/.sigmaos-browser-stage.?????????? ]]; then
         marker="$entry/$THEME_MARKER"
         [[ -e $marker || -L $marker ]] || continue
         if [[ ! -f $marker || -L $marker || $(stat -c%s -- "$marker") != 2 ]] ||
@@ -301,7 +301,7 @@ install_theme() {
       fi
     done
 
-    staging=$(mktemp -d "$USER_THEMES_DIR/.omarchy-browser-stage.XXXXXXXXXX") || {
+    staging=$(mktemp -d "$USER_THEMES_DIR/.sigmaos-browser-stage.XXXXXXXXXX") || {
       reply_result "$id" false "$slug" "cannot create staging directory"
       exit 1
     }
@@ -364,7 +364,7 @@ install_theme() {
   fi
   last_apply=$now
 
-  setsid -f omarchy-theme-set "$slug" </dev/null >/dev/null 2>&1
+  setsid -f sigmaos-theme-set "$slug" </dev/null >/dev/null 2>&1
   reply_result "$id" true "$slug" ""
 }
 
@@ -439,13 +439,13 @@ main() {
 
   read_requests <&0 &
 
-  # omarchy-theme-set replaces the theme directory wholesale (rm -rf + mv), so a
+  # sigmaos-theme-set replaces the theme directory wholesale (rm -rf + mv), so a
   # watch on colors.toml would follow the deleted inode and go deaf after one
   # switch. Watching the parent survives the swap.
   mkdir -p "$STATE_DIR" 2>/dev/null
 
   # inotifywait prints "<dir> <events> <filename>". Filtering on the filename
-  # matters: omarchy-theme-set stages into next-theme, which lives inside this
+  # matters: sigmaos-theme-set stages into next-theme, which lives inside this
   # same directory, so an unfiltered watch fires repeatedly during staging and
   # pushes the *old* palette before the swap has happened.
   local file

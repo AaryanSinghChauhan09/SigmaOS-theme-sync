@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omarchy Theme Sync | live palette</title>
+<title>SigmaOS Theme Sync | live palette</title>
 <style>
-  /* Every Omarchy variable is aliased once, with a fallback, so the page still
+  /* Every SigmaOS variable is aliased once, with a fallback, so the page still
      looks deliberate on a machine without the extension. Everything below styles
-     against the alias and never touches --omarchy-* directly. */
+     against the alias and never touches --sigmaos-* directly. */
   :root {
-    --bg:          var(--omarchy-background,        #101913);
-    --bg-dark:     var(--omarchy-dark-background,   #0c130e);
-    --bg-darker:   var(--omarchy-darker-background, #080d0a);
-    --bg-light:    var(--omarchy-lighter-background,#28302b);
-    --fg:          var(--omarchy-foreground,        #a1af9c);
-    --fg-dim:      var(--omarchy-dark-foreground,   #798375);
-    --fg-light:    var(--omarchy-light-foreground,  #afbbab);
-    --fg-bright:   var(--omarchy-bright-foreground, #b9c3b5);
-    --accent:      var(--omarchy-accent,            #4a9a68);
-    --selection:   var(--omarchy-selection,         #28302b);
-    --muted:       var(--omarchy-muted,             #4a684a);
-    --red:         var(--omarchy-red,               #c87a5c);
-    --yellow:      var(--omarchy-yellow,            #c4a64e);
-    --orange:      var(--omarchy-orange,            #d08e74);
-    --green:       var(--omarchy-green,             #6aae52);
-    --cyan:        var(--omarchy-cyan,              #52987a);
-    --blue:        var(--omarchy-blue,              #4a9a68);
-    --magenta:     var(--omarchy-magenta,           #8a7856);
-    --brown:       var(--omarchy-brown,             #7d5546);
-    --b-red:       var(--omarchy-bright-red,        #d89268);
-    --b-green:     var(--omarchy-bright-green,      #82c45a);
-    --b-cyan:      var(--omarchy-bright-cyan,       #48aa82);
+    --bg:          var(--sigmaos-background,        #101913);
+    --bg-dark:     var(--sigmaos-dark-background,   #0c130e);
+    --bg-darker:   var(--sigmaos-darker-background, #080d0a);
+    --bg-light:    var(--sigmaos-lighter-background,#28302b);
+    --fg:          var(--sigmaos-foreground,        #a1af9c);
+    --fg-dim:      var(--sigmaos-dark-foreground,   #798375);
+    --fg-light:    var(--sigmaos-light-foreground,  #afbbab);
+    --fg-bright:   var(--sigmaos-bright-foreground, #b9c3b5);
+    --accent:      var(--sigmaos-accent,            #4a9a68);
+    --selection:   var(--sigmaos-selection,         #28302b);
+    --muted:       var(--sigmaos-muted,             #4a684a);
+    --red:         var(--sigmaos-red,               #c87a5c);
+    --yellow:      var(--sigmaos-yellow,            #c4a64e);
+    --orange:      var(--sigmaos-orange,            #d08e74);
+    --green:       var(--sigmaos-green,             #6aae52);
+    --cyan:        var(--sigmaos-cyan,              #52987a);
+    --blue:        var(--sigmaos-blue,              #4a9a68);
+    --magenta:     var(--sigmaos-magenta,           #8a7856);
+    --brown:       var(--sigmaos-brown,             #7d5546);
+    --b-red:       var(--sigmaos-bright-red,        #d89268);
+    --b-green:     var(--sigmaos-bright-green,      #82c45a);
+    --b-cyan:      var(--sigmaos-bright-cyan,       #48aa82);
 
     --gap: 10px;
     --radius: 10px;
@@ -240,14 +240,14 @@
 <div class="col">
 
   <section class="win focus">
-    <header>terminal <b>~/omarchy</b></header>
-    <div class="body term"><span class="ps">omarchy</span> <span class="path">~</span> <span class="cmd">omarchy-theme-set "Tokyo Night"</span>
+    <header>terminal <b>~/sigmaos</b></header>
+    <div class="body term"><span class="ps">sigmaos</span> <span class="path">~</span> <span class="cmd">sigmaos-theme-set "Tokyo Night"</span>
 <span class="dim">  staging theme ...............</span> <span class="ok">ok</span>
 <span class="dim">  writing colors.toml .........</span> <span class="ok">ok</span>
 <span class="dim">  notifying browser host ......</span> <span class="ok">ok</span>
 <span class="warn">  4 tabs retinted, 0 reloads</span>
 
-<span class="ps">omarchy</span> <span class="path">~</span> <span class="caret"></span></div>
+<span class="ps">sigmaos</span> <span class="path">~</span> <span class="caret"></span></div>
   </section>
 
   <section class="win">
@@ -269,17 +269,17 @@
   <section class="win">
     <header>editor <b>theme.js</b></header>
     <div class="body"><pre><span class="com">// Read the palette at any time, no waiting.</span>
-<span class="kw">const</span> accent = window.omarchy.<span class="fn">color</span>(<span class="str">'accent'</span>);
-<span class="kw">const</span> all    = window.omarchy.<span class="fn">colors</span>();
+<span class="kw">const</span> accent = window.sigmaos.<span class="fn">color</span>(<span class="str">'accent'</span>);
+<span class="kw">const</span> all    = window.sigmaos.<span class="fn">colors</span>();
 
 <span class="com">// Fires on first paint and on every switch.</span>
-window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span> {
+window.sigmaos.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span> {
   canvas.<span class="prop">style</span>.<span class="prop">background</span> = c.<span class="prop">background</span>;
   chart.<span class="fn">recolor</span>([c.<span class="prop">blue</span>, c.<span class="prop">cyan</span>, c.<span class="prop">magenta</span>]);
 });
 
 <span class="com">// Or skip JS entirely.</span>
-<span class="com">//   color: var(--omarchy-accent, </span><span class="num">#4a9a68</span><span class="com">);</span></pre></div>
+<span class="com">//   color: var(--sigmaos-accent, </span><span class="num">#4a9a68</span><span class="com">);</span></pre></div>
   </section>
 
   <section class="win">
@@ -303,7 +303,7 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
       <div class="diff">
         <div class="ctx">  .button {</div>
         <div class="del">- background: #4a9a68;</div>
-        <div class="add">+ background: var(--omarchy-accent);</div>
+        <div class="add">+ background: var(--sigmaos-accent);</div>
         <div class="ctx">  }</div>
       </div>
     </div>
@@ -355,7 +355,7 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
       chip.className = 'chip';
       // Drive the chip off the live variable so it retints even between repaints,
       // and fall back to the alias layer when the extension is absent.
-      const cssVar = '--omarchy-' + k.replace(/_/g, '-');
+      const cssVar = '--sigmaos-' + k.replace(/_/g, '-');
       chip.style.backgroundColor = `var(${CSS.escape(cssVar)}, var(--bg-light))`;
 
       const meta = document.createElement('div');
@@ -385,7 +385,7 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
   }
 
   function sync(announce) {
-    const api = window.omarchy;
+    const api = window.sigmaos;
     const colors = api ? api.colors() : {};
     const live = Object.keys(colors).length > 0;
 
@@ -430,14 +430,14 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
   // push also arrives on first load and whenever the theme is changed from a
   // terminal, and claiming credit for those would be a lie.
   let awaitingApply = null;
-  // omarchy-theme-set writes more than once per switch (the theme swap, then
+  // sigmaos-theme-set writes more than once per switch (the theme swap, then
   // background and post-theme hooks), so several palette pushes arrive for one
   // change. Tracking what the status already reflects keeps a later duplicate
   // from overwriting the "Applied" confirmation the user just earned.
   let statusTheme = null;
 
   function markCurrent() {
-    const active = (window.omarchy && window.omarchy.theme) || '';
+    const active = (window.sigmaos && window.sigmaos.theme) || '';
     for (const btn of document.querySelectorAll('.tbtn')) {
       btn.classList.toggle('current', slug(btn.dataset.theme) === active);
     }
@@ -452,9 +452,9 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
   // Origins that may not write get the picker rendered but inert, with the
   // reason shown, rather than buttons that look live and fail on click.
   async function applyWritePermission() {
-    if (!window.omarchy || !window.omarchy.canSetTheme) return;
+    if (!window.sigmaos || !window.sigmaos.canSetTheme) return;
 
-    const permission = await window.omarchy.canSetTheme();
+    const permission = await window.sigmaos.canSetTheme();
     if (permission.allowed) return;
 
     for (const btn of document.querySelectorAll('.tbtn')) btn.disabled = true;
@@ -489,16 +489,16 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
       btn.dataset.theme = name;
 
       btn.addEventListener('click', async () => {
-        if (!window.omarchy || !window.omarchy.setTheme) {
+        if (!window.sigmaos || !window.sigmaos.setTheme) {
           setThemeStatus('Extension not available.', 'err');
           return;
         }
         setThemeStatus('Applying ' + name + ' ...', '');
         awaitingApply = name;
-        const result = await window.omarchy.setTheme(name);
+        const result = await window.sigmaos.setTheme(name);
         if (result.ok) {
           // The palette that follows is the real confirmation; it arrives on its
-          // own through onChange once omarchy-theme-set has written colors.toml.
+          // own through onChange once sigmaos-theme-set has written colors.toml.
           setThemeStatus('Requested ' + name + '. Waiting for the palette ...', 'ok');
         } else {
           awaitingApply = null;
@@ -570,7 +570,7 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
       card.append(shot, info);
 
       card.addEventListener('click', async () => {
-        if (!window.omarchy || !window.omarchy.installTheme || !window.omarchy.setTheme) {
+        if (!window.sigmaos || !window.sigmaos.installTheme || !window.sigmaos.setTheme) {
           setGalleryStatus('Extension not available.', 'err');
           return;
         }
@@ -581,8 +581,8 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
         // The palette push that follows is the confirmation, same as a switch.
         awaitingApply = theme.name;
         const result = applying
-          ? await window.omarchy.setTheme(theme.name)
-          : await window.omarchy.installTheme({
+          ? await window.sigmaos.setTheme(theme.name)
+          : await window.sigmaos.installTheme({
               name: theme.name,
               colors: theme.colors,
               backgroundUrl: theme.background,
@@ -604,8 +604,8 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
       host.appendChild(card);
     }
 
-    const permission = window.omarchy && window.omarchy.canSetTheme
-      ? await window.omarchy.canSetTheme()
+    const permission = window.sigmaos && window.sigmaos.canSetTheme
+      ? await window.sigmaos.canSetTheme()
       : { allowed: false, error: 'extension not available' };
 
     if (!permission.allowed) {
@@ -634,10 +634,10 @@ window.omarchy.<span class="fn">onChange</span>((c) <span class="kw">=&gt;</span
 
   buildGallery();
 
-  if (window.omarchy) {
+  if (window.sigmaos) {
     // Fires on the first application too, which is how the page fills in on a
     // cold profile where the palette lands after load.
-    window.omarchy.onChange(() => sync(true));
+    window.sigmaos.onChange(() => sync(true));
   }
 </script>
 </body>

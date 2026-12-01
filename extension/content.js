@@ -6,8 +6,8 @@
 // not. That makes the DOM the contract and removes any need to hand the palette
 // across the world boundary.
 
-const VAR_PREFIX = '--omarchy-';
-const CHANGE_EVENT = 'omarchythemechange';
+const VAR_PREFIX = '--sigmaos-';
+const CHANGE_EVENT = 'sigmaosthemechange';
 
 let applied = null;
 
@@ -34,11 +34,11 @@ function apply(palette) {
 
   // Descriptive only. Setting color-scheme here would restyle form controls and
   // scrollbars on every site, so the mode is advertised and left for pages to use.
-  if (palette.mode) root.dataset.omarchyMode = palette.mode;
-  if (palette.name) root.dataset.omarchyTheme = palette.name;
+  if (palette.mode) root.dataset.sigmaosMode = palette.mode;
+  if (palette.name) root.dataset.sigmaosTheme = palette.name;
 
   // No detail: cloning an object across the isolated/main boundary is realm
-  // -sensitive, and pages read the values straight off window.omarchy or CSS.
+  // -sensitive, and pages read the values straight off window.sigmaos or CSS.
   document.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -49,7 +49,7 @@ chrome.storage.local.get('palette').then(
   () => {}
 );
 
-chrome.runtime.sendMessage({ type: 'omarchy-get-palette' }, (palette) => {
+chrome.runtime.sendMessage({ type: 'sigmaos-get-palette' }, (palette) => {
   void chrome.runtime.lastError;
   if (palette) apply(palette);
 });
@@ -62,7 +62,7 @@ chrome.runtime.onMessage.addListener((message) => {
 // world raises an event here and this relays it. detail is carried as a JSON
 // string on purpose: strings clone cleanly between worlds, plain objects are
 // realm-sensitive.
-document.addEventListener('__omarchy_request', (event) => {
+document.addEventListener('__sigmaos_request', (event) => {
   let request;
   try {
     request = JSON.parse(event.detail);
@@ -73,23 +73,23 @@ document.addEventListener('__omarchy_request', (event) => {
 
   const respond = (result) =>
     document.dispatchEvent(
-      new CustomEvent('__omarchy_response', {
+      new CustomEvent('__sigmaos_response', {
         detail: JSON.stringify({ id: request.id, result }),
       })
     );
 
   let outbound;
   if (request.kind === 'can-set') {
-    outbound = { type: 'omarchy-can-set-theme' };
+    outbound = { type: 'sigmaos-can-set-theme' };
   } else if (request.kind === 'install') {
     outbound = {
-      type: 'omarchy-install-theme',
+      type: 'sigmaos-install-theme',
       name: String(request.name || ''),
       colors: request.colors,
       backgroundUrl: request.backgroundUrl ? String(request.backgroundUrl) : '',
     };
   } else {
-    outbound = { type: 'omarchy-set-theme', name: String(request.name || '') };
+    outbound = { type: 'sigmaos-set-theme', name: String(request.name || '') };
   }
 
   chrome.runtime.sendMessage(

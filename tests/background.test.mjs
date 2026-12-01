@@ -10,7 +10,7 @@ const wallpaperHost = 'wallpapers.hel1.your-objectstorage.com';
 const wallpaper = `https://${wallpaperHost}/test.png`;
 const image = Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]);
 const colors = { background: '#112233', foreground: '#DDEEFF', accent: '#445566' };
-const trusted = { origin: 'https://omarchy.org', frameId: 0 };
+const trusted = { origin: 'https://sigmaos.org', frameId: 0 };
 const flush = () => new Promise(setImmediate);
 
 function event() {
@@ -64,7 +64,7 @@ function worker(fetchImpl = async () => { throw new Error('unexpected fetch'); }
     ...context.testApi, fetches, posts, ports, timers,
     send,
     install: (extra = {}, sender = trusted) => send({
-      type: 'omarchy-install-theme', name: 'Review', colors, ...extra,
+      type: 'sigmaos-install-theme', name: 'Review', colors, ...extra,
     }, sender),
     finish: (extra = {}) => ports.at(-1).onMessage.emit({ type: 'theme-result', id: posts.at(-1).id, ok: true, name: posts.at(-1).name, ...extra }),
     fire: (delay) => {
@@ -84,14 +84,14 @@ test('only the exact production origin in the top frame may write by default', a
     { ...trusted, frameId: 1 }, { origin: trusted.origin },
     { origin: 'null', url: trusted.origin, frameId: 0 },
     ...['http://localhost', 'http://localhost:8080', 'https://localhost:54321',
-      'https://omarchy.org:444', 'http://omarchy.org', 'https://themes.omarchy.org',
-      'https://omarchy.org.evil.example', 'https://evil.example', 'file://', 'null']
+      'https://sigmaos.org:444', 'http://sigmaos.org', 'https://themes.sigmaos.org',
+      'https://sigmaos.org.evil.example', 'https://evil.example', 'file://', 'null']
       .map((origin) => ({ origin, frameId: 0 })),
   ];
   for (const sender of denied) {
     assert.equal(w.maySetThemes(sender).allowed, false, JSON.stringify(sender));
     assert.equal((await w.install({ backgroundUrl: wallpaper }, sender)).ok, false);
-    assert.equal((await w.send({ type: 'omarchy-set-theme', name: 'Review' }, sender)).ok, false);
+    assert.equal((await w.send({ type: 'sigmaos-set-theme', name: 'Review' }, sender)).ok, false);
   }
   assert.equal(w.fetches.length, 0);
   assert.equal(w.posts.length, 0);

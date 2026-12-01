@@ -1,6 +1,6 @@
 # Security Notes
 
-Omarchy Theme Sync connects web pages to a local process. This document explains
+SigmaOS Theme Sync connects web pages to a local process. This document explains
 what each side can do and which limits are enforced.
 
 ## Reading and Writing
@@ -11,7 +11,7 @@ values. Custom themes can be a fingerprinting signal. Reads have no per-site
 permission prompt.
 
 Writes are different. The service worker checks the browser-provided sender
-origin and requires the top-level frame. By default, only `https://omarchy.org`
+origin and requires the top-level frame. By default, only `https://sigmaos.org`
 can set or install themes. Localhost and local files are read-only.
 
 An allowed origin does not need a confirmation click to make a request. Its
@@ -20,21 +20,21 @@ permission. Only allow origins you trust. A local development port does not
 authenticate the app using that port.
 
 The native helper only sees the extension ID, not the page origin. It separately
-checks names, schemas, sizes, quotas, and rate limits before invoking Omarchy.
+checks names, schemas, sizes, quotas, and rate limits before invoking SigmaOS.
 Palette values are rendered as text in the demo, not interpreted as HTML.
 
 ## Browser Permissions
 
 | Permission or entry | Reason |
 | --- | --- |
-| `nativeMessaging` | Talk to the local Omarchy helper |
+| `nativeMessaging` | Talk to the local SigmaOS helper |
 | `storage` | Cache the palette for the next page load |
 | Content scripts on `<all_urls>` | Expose the CSS variables and page API |
 | `https://wallpapers.hel1.your-objectstorage.com/*` | Download wallpapers whose server does not provide CORS headers |
 
 The manifest's public key keeps the extension ID stable:
 `ppnnomfimbfcofidkfmghapellfbgklc`. The helper registration allows only that
-extension origin and uses the name `com.omarchy.theme`.
+extension origin and uses the name `com.sigmaos.theme`.
 
 These are installed identities, not display names. Renaming the project does
 not require changing them. Users do not need a private signing key to install
@@ -45,7 +45,7 @@ signing-key files are excluded by `.gitignore`.
 
 Web-installed themes can contain a generated `colors.toml`, an optional image,
 and a fixed quota marker. A page cannot supply arbitrary filenames or executable
-configuration. Omarchy generates the other configuration files from its own
+configuration. SigmaOS generates the other configuration files from its own
 templates.
 
 Names are limited to 64 characters before normalization. The normalized name
@@ -100,31 +100,31 @@ accepting another installation. Reload the extension if the helper is stuck.
 ## Local Files and Locks
 
 The helper reads the active palette from
-`~/.local/state/omarchy/current/theme/colors.toml` and installs new themes under
-`~/.config/omarchy/themes/`.
+`~/.local/state/sigmaos/current/theme/colors.toml` and installs new themes under
+`~/.config/sigmaos/themes/`.
 
-A private lock directory at `~/.local/state/omarchy/browser-theme-host/`
+A private lock directory at `~/.local/state/sigmaos/browser-theme-host/`
 coordinates installation admission and quotas across browser instances. Admission
 is persisted before theme writes, so reconnecting does not reset the interval.
 An admitted attempt consumes the interval even if installation later fails.
 
-New browser-created themes have a `.omarchy-browser-theme` marker containing
+New browser-created themes have a `.sigmaos-browser-theme` marker containing
 `1` and a newline. Quotas count these directories, including directory overhead.
 Unrelated and legacy unmarked themes are not charged. Removing a counted theme
 frees its quota.
 
-Interrupted `.omarchy-browser-stage.*` directories remain charged if a process
+Interrupted `.sigmaos-browser-stage.*` directories remain charged if a process
 is killed before cleanup. Staging can temporarily use another 8 MiB for an image,
 plus its palette and directory overhead, before the final quota check. Ordinary
 failures clean up their staging directory.
 
 The markers are bookkeeping, not a boundary against another process running as
-the same Unix user. The local user's filesystem, Omarchy installation, templates,
+the same Unix user. The local user's filesystem, SigmaOS installation, templates,
 and commands are trusted.
 
 Browser registration honors `XDG_CONFIG_HOME`. The helper's theme and state
-paths above are under `HOME`. For nonstandard Omarchy installations,
-`OMARCHY_PATH` must be available in the environment of the browser-launched helper.
+paths above are under `HOME`. For nonstandard SigmaOS installations,
+`SIGMAOS_PATH` must be available in the environment of the browser-launched helper.
 
 ## Testing Scope
 
@@ -134,5 +134,5 @@ They use temporary profiles and stub desktop commands.
 
 Worker network requests and native ports are mocked. The Chromium test exercises
 the DOM helpers, not a complete installed-extension workflow. These tests do not
-replace a live integration test or a security audit of Omarchy and its image
+replace a live integration test or a security audit of SigmaOS and its image
 decoders.

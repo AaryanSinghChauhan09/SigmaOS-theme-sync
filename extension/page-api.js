@@ -1,11 +1,11 @@
-// Main world. Exposes window.omarchy to page scripts.
+// Main world. Exposes window.sigmaos to page scripts.
 //
 // Every accessor reads the live DOM rather than caching a payload, so this is
 // immune to the injection-order race between the isolated and main worlds: there
 // is no first message to miss, only <html> to look at whenever the page asks.
 
 (() => {
-  const VAR_PREFIX = '--omarchy-';
+  const VAR_PREFIX = '--sigmaos-';
 
   // One round trip to the isolated world, which relays to the service worker.
   // detail is a JSON string on purpose: strings clone cleanly between worlds,
@@ -33,12 +33,12 @@
 
       function cleanup() {
         clearTimeout(timer);
-        document.removeEventListener('__omarchy_response', onResponse);
+        document.removeEventListener('__sigmaos_response', onResponse);
       }
 
-      document.addEventListener('__omarchy_response', onResponse);
+      document.addEventListener('__sigmaos_response', onResponse);
       document.dispatchEvent(
-        new CustomEvent('__omarchy_request', {
+        new CustomEvent('__sigmaos_request', {
           detail: JSON.stringify(Object.assign({ id }, payload)),
         })
       );
@@ -61,15 +61,15 @@
     return out;
   }
 
-  Object.defineProperty(window, 'omarchy', {
+  Object.defineProperty(window, 'sigmaos', {
     configurable: true,
     enumerable: false,
     value: Object.freeze({
       get theme() {
-        return document.documentElement?.dataset.omarchyTheme || null;
+        return document.documentElement?.dataset.sigmaosTheme || null;
       },
       get mode() {
-        return document.documentElement?.dataset.omarchyMode || null;
+        return document.documentElement?.dataset.sigmaosMode || null;
       },
       colors,
       color(name) {
@@ -94,7 +94,7 @@
           });
       },
 
-      // Ask Omarchy to switch themes. Resolves to { ok, name, error }.
+      // Ask SigmaOS to switch themes. Resolves to { ok, name, error }.
       // Only origins the extension allows will succeed; everything else comes
       // back with ok:false and a reason rather than throwing.
       setTheme(name) {
@@ -126,8 +126,8 @@
       onChange(handler) {
         if (typeof handler !== 'function') return () => {};
         const listener = () => handler(Object.freeze(colors()));
-        document.addEventListener('omarchythemechange', listener);
-        return () => document.removeEventListener('omarchythemechange', listener);
+        document.addEventListener('sigmaosthemechange', listener);
+        return () => document.removeEventListener('sigmaosthemechange', listener);
       },
     }),
   });

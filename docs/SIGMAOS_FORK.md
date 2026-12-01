@@ -1,3 +1,3 @@
 # SigmaOS Fork
 
-Forked from omacom/omarchy-theme-sync (MIT; copyright in LICENSE). SigmaOS branding on repo docs.
+Forked from omacom/sigmaos-theme-sync (MIT; copyright in LICENSE). SigmaOS branding on repo docs.

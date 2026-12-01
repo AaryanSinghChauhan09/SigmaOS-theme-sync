@@ -4,19 +4,19 @@ set -uo pipefail
 # Refuse to source the host unless every writable root is the test sandbox.
 [[ -n ${TEST_ROOT:-} && $HOME == "$TEST_ROOT/home" &&
   $XDG_RUNTIME_DIR == "$TEST_ROOT/runtime" && $TMPDIR == "$TEST_ROOT/tmp" &&
-  $OMARCHY_PATH == "$TEST_ROOT/omarchy" && -d $OMARCHY_PATH/themes ]] || exit 90
+  $SIGMAOS_PATH == "$TEST_ROOT/sigmaos" && -d $SIGMAOS_PATH/themes ]] || exit 90
 
-source "${BASH_SOURCE[0]%/*}/../bin/omarchy-browser-theme-host"
+source "${BASH_SOURCE[0]%/*}/../bin/sigmaos-browser-theme-host"
 
 setsid() {
   [[ ! -e /proc/$BASHPID/fd/8 ]] || printf 'inherited install lock\n' >>"$TEST_ROOT/lock-leak"
   printf '%s\n' "$*" >>"$TEST_ROOT/setter-calls"
 }
-omarchy-theme-set() { return 99; }
+sigmaos-theme-set() { return 99; }
 date() { printf '%s\n' "$TEST_NOW"; }
-omarchy-theme-list() {
+sigmaos-theme-list() {
   local entry
-  for entry in "$USER_THEMES_DIR"/* "$OMARCHY_PATH/themes"/*; do
+  for entry in "$USER_THEMES_DIR"/* "$SIGMAOS_PATH/themes"/*; do
     [[ -d $entry || -L $entry ]] && printf '%s\n' "${entry##*/}"
   done
   return 0

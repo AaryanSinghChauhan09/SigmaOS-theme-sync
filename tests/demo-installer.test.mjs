@@ -53,7 +53,7 @@ function domFixture(themes = [], api = { canSetTheme: async () => ({ allowed: fa
     },
     CSS: { escape: (name) => { escaped.push(name); return `escaped-${escaped.length - 1}`; } },
     fetch: async () => ({ json: async () => themes }),
-    window: { omarchy: api },
+    window: { sigmaos: api },
     location: { protocol: 'http:', origin: 'http://localhost:8080' },
   });
   return { ...functions, nodes, escaped };
@@ -67,7 +67,7 @@ test('swatches use literal text, escaped CSS names, existing classes, ordering a
   const labels = cards.map((card) => card.children[1].children[0].textContent);
   assert.deepEqual(labels, ['accent', 'background', ...['zebra', 'alpha', maliciousKey].sort((a, b) => a.localeCompare(b))]);
   assert.equal(fixture.nodes.count.textContent, String(labels.length));
-  assert.deepEqual(fixture.escaped, labels.map((key) => '--omarchy-' + key.replace(/_/g, '-')));
+  assert.deepEqual(fixture.escaped, labels.map((key) => '--sigmaos-' + key.replace(/_/g, '-')));
   for (const [index, card] of cards.entries()) {
     assert.equal(card.tagName, 'div');
     assert.equal(card.className, 'sw');
@@ -157,7 +157,7 @@ test('all demo server instructions bind loopback and serve only demo from the pr
 });
 
 function temporaryEnvironment(t) {
-  const root = mkdtempSync(join(tmpdir(), 'omarchy-demo-installer-'));
+  const root = mkdtempSync(join(tmpdir(), 'sigmaos-demo-installer-'));
   t.after(() => rmSync(root, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }));
   return { root, env: {
     PATH: process.env.PATH,
@@ -197,7 +197,7 @@ for (const [name, initial, kept, paths] of [
     if (before !== null) writeFileSync(flags, before);
     const run = (uninstall = false) => execFileSync('/bin/bash', [join(project, 'install.sh'), ...(uninstall ? ['--uninstall'] : [])], {
       cwd: root,
-      env: { ...env, OMARCHY_THEME_HOST_BIN: host, OMARCHY_THEME_EXTENSION_DIR: extension },
+      env: { ...env, SIGMAOS_THEME_HOST_BIN: host, SIGMAOS_THEME_EXTENSION_DIR: extension },
       encoding: 'utf8',
       timeout: 10000,
     });
@@ -244,8 +244,8 @@ test('Chromium keeps palette and gallery payloads inert through unchanged DOM he
 <div id="count"></div><div id="swatches"></div><div id="gallery"></div><div id="galleryStatus"></div>
 <script>
 const data = ${data};
-const VAR_PREFIX = '--omarchy-';
-const CHANGE_EVENT = 'omarchythemechange';
+const VAR_PREFIX = '--sigmaos-';
+const CHANGE_EVENT = 'sigmaosthemechange';
 let applied = null;
 ${apply}
 ${colors}
@@ -259,7 +259,7 @@ function check(ok, message) { if (!ok) throw new Error(message); }
   check(document.querySelector('#swatches .v').textContent === '#123456', 'Known ordering changed');
   const chip = document.querySelector('#swatches .chip');
   check(getComputedStyle(chip).backgroundColor === 'rgb(18, 52, 86)', 'Live color missing');
-  document.documentElement.style.setProperty('--omarchy-accent', '#654321');
+  document.documentElement.style.setProperty('--sigmaos-accent', '#654321');
   check(getComputedStyle(chip).backgroundColor === 'rgb(101, 67, 33)', 'Live retint broken');
   check([...document.querySelectorAll('#swatches .v')].some((el) => el.textContent === data.payload), 'Payload not rendered literally');
   check(!document.querySelector('#swatches img'), 'Palette created an image');

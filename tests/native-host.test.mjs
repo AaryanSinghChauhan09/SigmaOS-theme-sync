@@ -10,7 +10,7 @@ import test from 'node:test';
 const fixture = fileURLToPath(new URL('./native-host-fixture.sh', import.meta.url));
 const FRAME_LIMIT = 12 * 1024 * 1024;
 const QUOTA = 256 * 1024 * 1024;
-const MARKER = '.omarchy-browser-theme';
+const MARKER = '.sigmaos-browser-theme';
 const colors = { background: '#112233', foreground: '#DDEEFF', accent: '#445566' };
 const toml = 'background = "#112233"\nforeground = "#ddeeff"\naccent = "#445566"\n';
 
@@ -36,20 +36,20 @@ function parseFrames(buffer) {
 }
 
 async function sandbox(t) {
-  const root = await mkdtemp(join(tmpdir(), 'omarchy-native-host-test-'));
+  const root = await mkdtemp(join(tmpdir(), 'sigmaos-native-host-test-'));
   const home = join(root, 'home');
-  const themes = join(home, '.config/omarchy/themes');
-  const state = join(home, '.local/state/omarchy/browser-theme-host');
-  const current = join(home, '.local/state/omarchy/current');
+  const themes = join(home, '.config/sigmaos/themes');
+  const state = join(home, '.local/state/sigmaos/browser-theme-host');
+  const current = join(home, '.local/state/sigmaos/current');
   const env = {
     ...process.env, TEST_ROOT: root, TEST_NOW: '1800000000', HOME: home,
     XDG_CONFIG_HOME: join(home, '.config'), XDG_STATE_HOME: join(home, '.local/state'),
     XDG_CACHE_HOME: join(home, '.cache'), XDG_RUNTIME_DIR: join(root, 'runtime'),
-    TMPDIR: join(root, 'tmp'), OMARCHY_PATH: join(root, 'omarchy'),
+    TMPDIR: join(root, 'tmp'), SIGMAOS_PATH: join(root, 'sigmaos'),
   };
   delete env.BASH_ENV;
   delete env.ENV;
-  for (const path of [themes, current, env.XDG_RUNTIME_DIR, env.TMPDIR, join(env.OMARCHY_PATH, 'themes'), join(env.OMARCHY_PATH, 'bin')]) {
+  for (const path of [themes, current, env.XDG_RUNTIME_DIR, env.TMPDIR, join(env.SIGMAOS_PATH, 'themes'), join(env.SIGMAOS_PATH, 'bin')]) {
     await mkdir(path, { recursive: true });
   }
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -82,7 +82,7 @@ async function sandbox(t) {
     await writeFile(join(state, 'last-install'), `${Number(env.TEST_NOW) - 3}\n`);
   }
   async function clean() {
-    assert.deepEqual((await readdir(themes)).filter(name => name.startsWith('.omarchy-browser-stage.')), []);
+    assert.deepEqual((await readdir(themes)).filter(name => name.startsWith('.sigmaos-browser-stage.')), []);
     assert.deepEqual(await readdir(env.TMPDIR), []);
     assert.equal(await exists(join(state, '.last-install.tmp')), false);
   }
@@ -136,7 +136,7 @@ for (const collision of ['custom', 'git', 'symlink', 'dangling', 'file', 'builti
     } else if (collision === 'file') {
       await writeFile(target, 'original');
     } else if (collision.startsWith('builtin')) {
-      preserved = join(s.env.OMARCHY_PATH, 'themes/review');
+      preserved = join(s.env.SIGMAOS_PATH, 'themes/review');
       if (collision === 'builtin-symlink') await symlink(join(s.root, 'missing'), preserved);
       else { await mkdir(preserved); await writeFile(join(preserved, 'sentinel'), 'original'); }
     } else {
@@ -250,7 +250,7 @@ test('unrelated themes do not consume quota; 64 marked themes is the count bound
 test('abandoned staging directories remain charged to quota', async t => {
   const s = await sandbox(t);
   for (let i = 0; i < 63; i++) await markedTheme(join(s.themes, `owned-${i}`));
-  const abandoned = join(s.themes, '.omarchy-browser-stage.abandoned0');
+  const abandoned = join(s.themes, '.sigmaos-browser-stage.abandoned0');
   await mkdir(abandoned);
   await writeFile(join(abandoned, 'partial'), 'interrupted install');
   assert.match((await s.install()).results[0].error, /quota/);
@@ -335,7 +335,7 @@ test('exact name, color-count, and key-length boundaries are accepted', async t 
 
 test('set rejects unknown or unsafe names and keeps its per-port apply limit', async t => {
   const s = await sandbox(t);
-  await mkdir(join(s.env.OMARCHY_PATH, 'themes/example'));
+  await mkdir(join(s.env.SIGMAOS_PATH, 'themes/example'));
   const names = ['../escape', 'example;id', 'missing', 'Example', 'Example'];
   const result = await s.run(Buffer.concat(names.map((name, i) => frame({ type: 'set-theme', id: String(i), name }))));
   assert.deepEqual(result.results.map(reply => reply.ok), [false, false, false, true, false]);
@@ -370,7 +370,7 @@ test('8 MiB image fits the native cap; one extra decoded byte is refused and cle
 
 test('native framing refuses oversized, partial, NUL-containing, and malformed JSON frames before dispatch', async t => {
   const s = await sandbox(t);
-  await mkdir(join(s.env.OMARCHY_PATH, 'themes/example'));
+  await mkdir(join(s.env.SIGMAOS_PATH, 'themes/example'));
   const request = Buffer.from(JSON.stringify({ type: 'set-theme', id: 'frame', name: 'Example' }));
   for (const input of [
     Buffer.from([1, 0, 0]), frame(Buffer.alloc(0), 0), frame(Buffer.alloc(0), FRAME_LIMIT + 1),
