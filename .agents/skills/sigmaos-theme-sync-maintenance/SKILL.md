@@ -1,6 +1,6 @@
 ---
 name: sigmaos-theme-sync-maintenance
-description: Maintain SigmaOS-theme-sync (sigmaos): Maintain SigmaOS-theme-sync implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-theme-sync (sigmaos): Maintain SigmaOS-theme-sync implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-theme-sync Maintenance & Parity Skill
