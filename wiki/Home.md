@@ -1,6 +1,6 @@
 # SigmaOS-theme-sync
 
-SigmaOS -theme-sync component.
+> Forked from AaryanSinghChauhan09/SigmaOS-theme-sync (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
