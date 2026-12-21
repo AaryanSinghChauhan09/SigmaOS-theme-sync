@@ -1,7 +1,5 @@
 # SigmaOS-theme-sync
 
-> Forked from AaryanSinghChauhan09/SigmaOS-theme-sync (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-theme-sync` is a SigmaOS component repository. It follows the fleet-wide

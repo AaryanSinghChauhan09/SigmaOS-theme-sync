@@ -1,7 +1,5 @@
 # SigmaOS theme-sync
 
-> Forked from AaryanSinghChauhan09/SigmaOS-theme-sync (MIT). See `SIGMAOS_FORK.md`.
-
 Use your SigmaOS desktop colors on the web.
 
 SigmaOS Theme Sync is a Chromium extension that shares your current theme with
