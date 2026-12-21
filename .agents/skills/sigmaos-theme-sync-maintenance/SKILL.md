@@ -26,7 +26,7 @@ Use this skill whenever modifying `SigmaOS-theme-sync` code, tests, manifests, o
 ## 2. Current Status
 
 - **Working State:** Implemented — see STATUS.md
-- **Maturity:** Unspecified
+- **Maturity:** implemented
 - **Test Evidence:** see STATUS.md for verification evidence
 - **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
 - **CI Workflows:** ci.yml
