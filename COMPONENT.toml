@@ -1,6 +1,6 @@
 [component]
 name = "theme-sync"
-description = "> Forked from AaryanSinghChauhan09/SigmaOS-theme-sync (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks."
 id = "sigmaos-theme-sync"
 kind = "component"
 license = "GPL-3.0-or-later"
