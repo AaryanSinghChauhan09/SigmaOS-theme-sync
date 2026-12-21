@@ -1,6 +1,6 @@
 # SigmaOS-theme-sync Component Wiki
 
-SigmaOS SigmaOS-theme-sync component
+SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks
 
 ## Overview
 
