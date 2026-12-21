@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-theme-sync
-- **Description:** > Forked from AaryanSinghChauhan09/SigmaOS-theme-sync (MIT). See `SIGMAOS_FORK.md`
+- **Description:** SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks.
 - **Implementation:** 3 shell script(s), ~279 LOC
-- **Language:** shell · **Maturity:** unknown
+- **Language:** shell · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** —
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `implemented`
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
