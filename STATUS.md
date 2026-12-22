@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Sync themes across machines
+- **Description:** SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `theme-sync` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
