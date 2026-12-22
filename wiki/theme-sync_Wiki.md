@@ -6,7 +6,7 @@ SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOM
 
 SigmaOS-theme-sync is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-theme-sync`
 
 **Depends on:** (none)
 
