@@ -1,5 +1,5 @@
 [component]
-name = "theme-sync"
+name = "SigmaOS-theme-sync"
 description = "Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks."
 id = "sigmaos-theme-sync"
 kind = "component"
