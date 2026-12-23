@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-theme-sync` — SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks. It follows the fleet-wide
+`SigmaOS-theme-sync` — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
