@@ -214,12 +214,12 @@ previously installed or the helper's rate-limit state.
 
 ## License
 
-[MIT](LICENSE). Externally hosted wallpapers are not covered by this license;
+GPL-3.0-or-later — see [LICENSE](LICENSE). Externally hosted wallpapers are not covered by this license;
 check the rights for those images before reusing them.
 
 The extension icon uses the square logo from the
 [official SigmaOS brand assets](https://sigmaos.org/brand). The logo is not covered
-by this project's MIT license.
+by this project's license.
 ## Documentation
 
 Detailed Wiki documentation is available in the standalone Wiki repository:
