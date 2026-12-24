@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-theme-sync
-- **Description:** SigmaOS-theme-sync — Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks.
+- **Description:** Desktop/UI component for SigmaOS, inspired by Debian GNOME Tweaks.
 - **Implementation:** 3 shell script(s), ~279 LOC
 - **Language:** shell · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: align README license with GPL-3.0-or-later LICENSE (2026-12-23)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -26,6 +26,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Implemented`
+- **Test evidence:** GitHub Actions CI workflow present
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
